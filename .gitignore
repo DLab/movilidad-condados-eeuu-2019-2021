@@ -1,0 +1,9 @@
+config_local.py
+__pycache__/
+*.pyc
+*.parquet
+*.npz
+*.npy
+*.csv.gz
+*.log
+.ipynb_checkpoints/

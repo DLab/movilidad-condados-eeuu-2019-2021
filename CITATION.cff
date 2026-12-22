@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or documentation, please cite it as below."
+title: "movilidad-condados-eeuu-2019-2021: County-to-county mobility database for the United States, 2019–2021"
+type: software
+authors:
+  - name: "DLab – Bioinspired Artificial Intelligence Laboratory, Fundación Ciencia & Vida"
+abstract: "Code and documentation to build and correct a daily county-to-county mobility database for the United States (2019–2021) from Cuebiq data. Data are not included."
+license: MIT
+date-released: 2026-12-22
+repository-code: "https://github.com/DLab/movilidad-condados-eeuu-2019-2021"
