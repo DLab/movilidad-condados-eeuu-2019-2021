@@ -4,8 +4,6 @@
 
 ## County-to-county mobility database for the United States, 2019–2021
 
-> **Draft public documentation.**
-
 This repository documents how a daily database of trips between the 3,142 counties of the United States
 (2019–2021) was built from anonymous, aggregated mobility data from mobile devices (Cuebiq), how counties with missing data were detected and corrected,
 and how the national travel network used by the laboratory's epidemiological model was assembled.

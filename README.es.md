@@ -4,8 +4,6 @@
 
 ## Base de movilidad entre condados de EE. UU., 2019–2021
 
-> **Borrador de documentación pública.**
-
 Este repositorio documenta cómo se construyó, a partir de datos anónimos y agregados de movilidad de teléfonos móviles (Cuebiq), una base diaria de
 viajes entre los 3.142 condados de EE. UU. para 2019–2021, cómo se detectaron y corrigieron los condados sin datos,
 y cómo se armó la red nacional de viajes que usa el modelo epidemiológico del laboratorio.
