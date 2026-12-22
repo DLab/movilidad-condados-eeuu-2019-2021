@@ -15,6 +15,28 @@ la red de viajes tendría huecos justo en el inicio de la pandemia.
 | Condados con un condado vecino de referencia confiable | 22 | **Reparto**: los viajes se reconstruyen a partir del condado vecino de referencia, usando las proporciones de febrero de 2020 |
 | Condados sin vecino de referencia confiable | 19 | **LATC** (Chen et al., 2022): completación de tensores que aprende qué pares de condados se mueven de forma parecida |
 
+### Los métodos, en simple
+
+**Reparto.** Para cada condado sin datos se busca un condado vecino *de referencia*: uno cuyos viajes, en los meses
+sin datos, se parecen a lo que el condado faltante hacía en febrero de 2020, cuando ambos tenían datos propios. Los
+viajes del condado faltante se reconstruyen a partir de los de ese vecino, aplicando la proporción que había entre
+ambos en febrero. *Ejemplo:* si en febrero el condado faltante hacía el 30 % de los viajes de la pareja hacia cierto
+destino, en los meses sin datos se le asigna el 30 % de los viajes registrados para la pareja. Se usa cuando la
+información existe en los datos y solo hay que asignarla al condado correcto.
+
+**LATC** (*Low-Rank Autoregressive Tensor Completion*). Los viajes se pueden ordenar como una gran tabla de tres
+dimensiones: condado de origen × condado de destino × día. Los condados sin datos son huecos en esa tabla. LATC
+completa los huecos aprovechando dos regularidades: muchos pares de condados se mueven de forma parecida entre sí
+(*bajo rango*), y los viajes de un día se parecen a los de los días anteriores, con un ciclo semanal
+(*autorregresivo*). Es como completar una planilla con celdas vacías usando las filas que se comportan igual. Se usa
+cuando no hay un vecino confiable del cual reconstruir los viajes.
+
+**Estimador híbrido.** Alternativa más simple, usada como punto de comparación: viajes de febrero de 2020 × caída de
+los viajes del estado en ese mes × ajuste por el índice de confinamiento del condado (`cmi`).
+
+**WAPE** (*Weighted Absolute Percentage Error*). Error absoluto total dividido por el valor real total. Un WAPE de 0,17
+significa que, sumando todos los pares, el método se equivocó en un 17 % de los viajes reales. Menor es mejor.
+
 **Elección del condado de referencia.** Ajuste conjunto por estado (mínimos cuadrados no negativos) que compara el
 perfil de destinos de cada condado sin datos en febrero de 2020 con los viajes de los candidatos cercanos en los meses
 sin datos. Se aceptó un candidato si el ajuste era claro, o posible con R² ≥ 0,5 y a ≤ 50 km. La elección se validó

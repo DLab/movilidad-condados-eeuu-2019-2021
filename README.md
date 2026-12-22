@@ -44,6 +44,17 @@ flowchart LR
 - Cuebiq data (including the corrected database) are not distributed, under the terms of the data licence. The code,
   methods and aggregated results are published; anyone with access to Cuebiq data can rebuild the database with the scripts.
 
+## Key concepts
+
+| Concept | In plain terms | Where it is explained |
+|---|---|---|
+| **Redistribution** | Rebuilding the trips of a county without data from a neighbouring reference county | [Ch. 2](docs/en/02_data_correction.md) |
+| **LATC** | A method that fills missing data by learning which counties move in similar ways | [Ch. 2](docs/en/02_data_correction.md) |
+| **WAPE** | A method's error: the share of real trips it got wrong (lower is better) | [Ch. 2](docs/en/02_data_correction.md) |
+| **OO / OPS** | Formulas that estimate where people travel; OPS also accounts for distance | [Ch. 3](docs/en/03_national_network.md) |
+| **CPC** | The share of trips that match between a model and reality (1 = all) | [Ch. 3](docs/en/03_national_network.md) |
+| **`fraction_out`** | Share of devices that leave their county each day | [Ch. 1](docs/en/01_data.md) |
+
 ## How to cite
 
 Fundación Ciencia & Vida (2026). *movilidad-condados-eeuu-2019-2021: County-to-county mobility database for the

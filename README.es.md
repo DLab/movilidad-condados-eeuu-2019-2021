@@ -44,6 +44,17 @@ flowchart LR
 - Los datos de Cuebiq (incluida la base corregida) no se distribuyen, por contrato. Se publican el código, el método
   y los resultados agregados; quien tenga acceso a Cuebiq puede reconstruir la base con los scripts.
 
+## Conceptos clave
+
+| Concepto | En simple | Dónde se explica |
+|---|---|---|
+| **Reparto** | Reconstruir los viajes de un condado sin datos a partir de un condado vecino de referencia | [Cap. 2](docs/es/02_correccion_datos.md) |
+| **LATC** | Método que completa datos faltantes aprendiendo qué condados se mueven de forma parecida | [Cap. 2](docs/es/02_correccion_datos.md) |
+| **WAPE** | Error de un método: qué porcentaje de los viajes reales no acertó (menor es mejor) | [Cap. 2](docs/es/02_correccion_datos.md) |
+| **OO / OPS** | Fórmulas que estiman a dónde viaja la gente; OPS además considera la distancia | [Cap. 3](docs/es/03_red_nacional.md) |
+| **CPC** | Qué fracción de los viajes coincide entre un modelo y la realidad (1 = todos) | [Cap. 3](docs/es/03_red_nacional.md) |
+| **`fraction_out`** | Fracción de dispositivos que sale de su condado cada día | [Cap. 1](docs/es/01_datos.md) |
+
 ## Cómo citar
 
 Fundación Ciencia & Vida (2026). *movilidad-condados-eeuu-2019-2021: Base de movilidad entre condados de EE. UU.,

@@ -15,6 +15,27 @@ network would have gaps right at the start of the pandemic.
 | Counties with a reliable neighbouring reference county | 22 | **Redistribution**: trips are rebuilt from the neighbouring reference county, using February 2020 proportions |
 | Counties without a reliable reference county | 19 | **LATC** (Chen et al., 2022): tensor completion that learns which county pairs behave similarly |
 
+### The methods, in plain terms
+
+**Redistribution.** For each county without data, a neighbouring *reference* county is sought: one whose trips,
+during the months without data, resemble what the missing county did in February 2020, when both had their own data.
+The missing county's trips are rebuilt from those of that neighbour, applying the proportion between the two in
+February. *Example:* if in February the missing county made 30% of the pair's trips to a given destination, during the
+months without data it is assigned 30% of the trips recorded for the pair. It is used when the information exists in
+the data and only needs to be assigned to the right county.
+
+**LATC** (*Low-Rank Autoregressive Tensor Completion*). Trips can be arranged as a large three-dimensional table:
+origin county × destination county × day. Counties without data are holes in that table. LATC fills the holes using
+two regularities: many county pairs move in similar ways (*low rank*), and trips on one day resemble those of
+previous days, with a weekly cycle (*autoregressive*). It is like filling a spreadsheet with empty cells using the rows
+that behave alike. It is used when there is no reliable neighbour to rebuild the trips from.
+
+**Hybrid estimator.** A simpler alternative, used as a benchmark: February 2020 trips × the state's drop in trips
+that month × an adjustment for the county's shelter-in-place index (`cmi`).
+
+**WAPE** (*Weighted Absolute Percentage Error*). Total absolute error divided by the total real value. A WAPE of 0.17
+means that, summed over all pairs, the method was off by 17% of the real trips. Lower is better.
+
 **Choosing the reference county.** Joint fit per state (non-negative least squares) comparing the February 2020
 destination profile of each county without data with the trips of nearby candidates during the months without data.
 A candidate was accepted if the fit was clear, or possible with R² ≥ 0.5 and ≤ 50 km away. The choice was validated
