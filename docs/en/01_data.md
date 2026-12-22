@@ -10,7 +10,9 @@ information about individuals.
 | Input | Source | Period | Use |
 |---|---|---|---|
 | `flow_network` | Cuebiq | 2019–2021, daily | Trips between pairs of counties |
-| `total_flows` | Cuebiq | 2019–2021, daily | `fraction_out`: share of devices that leave their county each day |
+| `total_flows` | Cuebiq | 2019–2021, daily | `fraction_out`: share of devices that leave their county each day; also used to validate the reference counties |
+| `cmi` | Cuebiq | Daily | Shelter-in-place index per county. Auxiliary: used only to list gaps and by the initial hybrid estimator (optional) |
+| `relocation` | Cuebiq | Daily | Not used in this work |
 | County coordinates | U.S. Census Bureau, *2020 Gazetteer Files* | 2020 | Distances between counties (OPS model) |
 
 ### External data downloads
@@ -19,7 +21,8 @@ information about individuals.
 |---|---|
 | `2020_Gaz_counties_national.zip` (Census, public domain) | https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_counties_national.zip |
 
-Cuebiq data have no public download.
+Cuebiq delivered four daily products (`flow_network`, `total_flows`, `cmi` and `relocation`). The database is built
+from the first two; `cmi` is auxiliary and `relocation` was not used. Cuebiq data have no public download.
 
 ## 1.2 Geographic unit
 

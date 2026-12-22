@@ -10,7 +10,9 @@ información de personas.
 | Insumo | Fuente | Periodo | Uso |
 |---|---|---|---|
 | `flow_network` | Cuebiq | 2019–2021, diario | Viajes entre pares de condados |
-| `total_flows` | Cuebiq | 2019–2021, diario | `fraction_out`: fracción de dispositivos que sale de su condado cada día |
+| `total_flows` | Cuebiq | 2019–2021, diario | `fraction_out`: fracción de dispositivos que sale de su condado cada día; también se usa para validar los condados de referencia |
+| `cmi` | Cuebiq | Diario | Índice de confinamiento por condado. Auxiliar: solo se usa para listar huecos y en el estimador híbrido inicial (opcional) |
+| `relocation` | Cuebiq | Diario | No se usó en este trabajo |
 | Coordenadas de condados | U.S. Census Bureau, *2020 Gazetteer Files* | 2020 | Distancias entre condados (modelo OPS) |
 
 ### Descargas de datos externos
@@ -19,7 +21,8 @@ información de personas.
 |---|---|
 | `2020_Gaz_counties_national.zip` (Census, dominio público) | https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2020_Gazetteer/2020_Gaz_counties_national.zip |
 
-Los datos de Cuebiq no tienen descarga pública.
+Cuebiq entregó cuatro productos diarios (`flow_network`, `total_flows`, `cmi` y `relocation`). La base se construye
+con los dos primeros; `cmi` es auxiliar y `relocation` no se usó. Los datos de Cuebiq no tienen descarga pública.
 
 ## 1.2 Unidad geográfica
 
