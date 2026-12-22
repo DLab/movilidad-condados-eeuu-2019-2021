@@ -25,19 +25,40 @@ como matriz.
 | Viajes entre condados, 6-jun-2020 | 13,5 millones por día |
 | Viajes que cruzan de un estado a otro | 18,2 % del total (15,6–21,3 % según el día) |
 
+![Viajes diarios entre condados](../figures/viajes_diarios_es.png)
+
 Los pares de estados con más viajes son vecinos (por ejemplo, Nueva Jersey ↔ Nueva York y Kansas ↔ Misuri), y los
 viajes en ambos sentidos son casi iguales.
 
 ## 3.3 Modelos de movilidad
 
-Además de los viajes observados, se calculó un modelo teórico de movilidad, para evaluar si puede reemplazar
-a los datos cuando no existen:
+Además de los viajes observados, se calcularon dos modelos teóricos de movilidad, para evaluar si pueden reemplazar
+a los datos donde no existen. En ambos, $m$ son las oportunidades de cada condado (sus llegadas totales):
 
-- **OPS (*Opportunity Priority Selection*, Liu y Yan, 2020):** la probabilidad de viajar de *i* a *j* es
-  proporcional a $m_j / (m_i + s_{ij} + m_j)$, donde $m$ son las oportunidades (llegadas totales del condado) y
-  $s_{ij}$ las oportunidades dentro del círculo de radio $d_{ij}$ alrededor de *i*.
-- A escala nacional, $s_{ij}$ se calcula ordenando los condados por distancia y acumulando oportunidades, lo que
-  evita construir un arreglo de $N^3$ celdas.
-- Similitud con los viajes observados (*Common Part of Commuters*, 1 = idéntico): 0,43 a escala nacional, menor que
-  dentro de los estados (≈ 0,6) porque los viajes largos entre estados son más difíciles de predecir.
+- **OO (*Opportunity Only*):** la probabilidad de viajar de *i* a *j* es proporcional a $m_j / (m_i + m_j)$. Solo
+  considera el origen y el destino.
+- **OPS (*Opportunity Priority Selection*, Liu y Yan, 2020):** proporcional a $m_j / (m_i + s_{ij} + m_j)$, donde
+  $s_{ij}$ son las oportunidades dentro del círculo de radio $d_{ij}$ alrededor de *i*. Si hay muchos destinos más
+  cerca, ir lejos es menos probable: así el modelo incorpora el efecto de la distancia.
 
+![Esquema de los modelos OO y OPS](../figures/oo_ops_esquema_es.png)
+
+A escala nacional, $s_{ij}$ se calcula ordenando los condados por distancia y acumulando oportunidades, lo que evita
+construir un arreglo de $N^3$ celdas.
+
+## 3.4 Resultados de los modelos
+
+La similitud con los viajes observados se midió con el índice CPC (*Common Part of Commuters*; 1 = idéntico), en los
+18 estados con matrices calculadas (2019–2021) y en la red nacional (15-feb a 6-jun-2020):
+
+| Modelo | Escala | CPC |
+|---|---|---|
+| OPS | Estados (mediana de 18) | **0,64** |
+| OO | Estados (mediana de 18) | 0,38 |
+| OPS | Nacional | 0,43 |
+
+![CPC de los modelos por estado](../figures/cpc_modelos_es.png)
+
+- El OPS se parece más a los viajes observados que el OO en **los 18 estados**.
+- A escala nacional, el CPC del OPS baja a 0,43: los viajes largos entre estados son más difíciles de predecir con un
+  modelo teórico. Para trabajar con el país completo se necesitan los datos observados.
