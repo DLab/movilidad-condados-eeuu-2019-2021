@@ -69,9 +69,17 @@ real trips of the same day using the **CPC** index (*Common Part of Commuters*),
 mobility models: the share of trips that match between the model and reality (1 = all match; 0.64 = 64 out of 100
 match).
 
-It was computed for the **18 states** with state-level matrices (those reviewed during the correction and tests;
-all 51 can be computed with `od_modelos_estado.py`) and for the **national network**, which includes all 3,142
-counties:
+It was computed for the **18 states** with state-level matrices and for the **national network**, which includes all
+3,142 counties. The 18 states are those worked on while building the database, and they were not chosen for their
+results:
+
+| Group | States | Reason |
+|---|---|---|
+| States with corrected counties | AK, CA, CO, GA, HI, MO, MS, ND, NJ, OH, SC, SD, TX, VA (14) | Checking their matrices after the correction; the CPC was computed on the corrected matrix |
+| Prototype | NY (1) | First state worked on |
+| Tests of the state-level procedure | CT, MA, RI (3) | Testing the procedure before applying it to the rest |
+
+All 51 states can be computed with `od_modelos_estado.py`. Results:
 
 | Model | Scale | CPC |
 |---|---|---|

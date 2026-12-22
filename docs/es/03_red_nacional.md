@@ -71,9 +71,17 @@ viajes entre los destinos según su fórmula. Ese reparto se comparó con los vi
 índice **CPC** (*Common Part of Commuters*), una medida habitual para comparar modelos de movilidad: es la fracción
 de viajes que coinciden entre el modelo y la realidad (1 = todos coinciden; 0,64 = coinciden 64 de cada 100).
 
-Se calculó en los **18 estados** que tienen matrices por estado (los revisados durante la corrección y las
-pruebas; calcular los 51 es posible con `od_modelos_estado.py`) y en la **red nacional**, que incluye los 3.142
-condados:
+Se calculó en los **18 estados** que tienen matrices por estado y en la **red nacional**, que incluye los 3.142
+condados. Los 18 estados son los que se trabajaron durante la construcción de la base, y no se eligieron por su
+resultado:
+
+| Grupo | Estados | Motivo |
+|---|---|---|
+| Estados con condados corregidos | AK, CA, CO, GA, HI, MO, MS, ND, NJ, OH, SC, SD, TX, VA (14) | Revisar sus matrices después de la corrección; el CPC se calculó con la matriz ya corregida |
+| Prototipo | NY (1) | Primer estado trabajado |
+| Pruebas del proceso por estado | CT, MA, RI (3) | Probar el procedimiento antes de aplicarlo al resto |
+
+Calcular los 51 estados es posible con `od_modelos_estado.py`. Resultados:
 
 | Modelo | Escala | CPC |
 |---|---|---|
